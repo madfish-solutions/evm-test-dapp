@@ -62,6 +62,12 @@ const NETWORKS = [
     color: '#8e71c7',
     category: 'main',
   },
+  {
+    name: 'Etherlink',
+    chainId: '0xa729',
+    color: '#38fe9c',
+    category: 'main',
+  },
 
   // Test networks
   {
