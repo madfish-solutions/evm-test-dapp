@@ -37,10 +37,12 @@
   "resolutions": {
     "elliptic": "^6.6.1"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@ethersproject/sha2": "5.8.0",
+    "@reown/appkit": "^1.8.23",
+    "@reown/appkit-adapter-ethers5": "^1.8.23"
+  },
   "devDependencies": {
-    "@lavamoat/allow-scripts": "^2.5.1",
-    "@lavamoat/preinstall-always-fail": "^2.0.0",
     "@metamask/auto-changelog": "^2.5.0",
     "@metamask/eslint-config": "^6.0.0",
     "@metamask/eslint-config-nodejs": "^6.0.0",
@@ -49,7 +51,6 @@
     "@metamask/sdk": "0.30.1",
     "@openzeppelin/contracts": "4.9.6",
     "@walletconnect/modal": "^2.6.2",
-    "@web3modal/ethers5": "^3.2.0",
     "assert": "^2.1.0",
     "base64-sol": "1.1.0",
     "clean-webpack-plugin": "^4.0.0",
@@ -68,22 +69,6 @@
     "webpack": "^5.89.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
-  },
-  "lavamoat": {
-    "allowScripts": {
-      "@lavamoat/preinstall-always-fail": false,
-      "eth-sig-util>ethereumjs-abi>ethereumjs-util>keccakjs>sha3": false,
-      "ethereumjs-util>keccak": false,
-      "ethereumjs-util>secp256k1": false,
-      "@web3modal/ethers5>@coinbase/wallet-sdk>@solana/web3.js>bigint-buffer": false,
-      "@web3modal/ethers5>@coinbase/wallet-sdk>keccak": false,
-      "webpack-dev-server>ws>bufferutil": false,
-      "webpack-dev-server>ws>utf-8-validate": false,
-      "@metamask/sdk>@metamask/sdk-communication-layer>bufferutil": false,
-      "@metamask/sdk>@metamask/sdk-communication-layer>utf-8-validate": false,
-      "@metamask/sdk>eciesjs>secp256k1": false,
-      "@web3modal/ethers5>@coinbase/wallet-sdk>@solana/web3.js>rpc-websockets>utf-8-validate": false
-    }
   },
   "packageManager": "yarn@1.22.22"
 }

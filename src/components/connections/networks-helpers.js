@@ -1,3 +1,24 @@
+/* eslint-disable import/no-unresolved */
+import {
+  mainnet,
+  linea,
+  base,
+  arbitrum,
+  avalanche,
+  bsc,
+  optimism,
+  polygon,
+  sei,
+  zksync,
+  etherlink,
+  sepolia,
+  lineaSepolia,
+  megaethTestnet,
+  monadTestnet,
+  kavaTestnet,
+} from '@reown/appkit/networks';
+/* eslint-enable import/no-unresolved */
+
 import globalContext from '../..';
 
 const NETWORKS = [
@@ -100,6 +121,25 @@ const NETWORKS = [
     color: '#7cb342',
     category: 'test',
   },
+];
+
+export const reownNetworks = [
+  mainnet,
+  linea,
+  base,
+  arbitrum,
+  avalanche,
+  bsc,
+  optimism,
+  polygon,
+  sei,
+  zksync,
+  etherlink,
+  sepolia,
+  lineaSepolia,
+  megaethTestnet,
+  monadTestnet,
+  kavaTestnet,
 ];
 
 export function populateNetworkLists() {

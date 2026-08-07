@@ -9,13 +9,27 @@ module.exports = {
   resolve: {
     fallback: {
       assert: require.resolve('assert/'),
-      process: require.resolve('process/browser'),
+      process: require.resolve('process/browser.js'),
       stream: require.resolve('stream-browserify'),
       http: false,
       https: false,
       zlib: false,
       url: false,
     },
+    alias: {
+      'process/browser': require.resolve('process/browser.js'),
+    },
+  },
+  module: {
+    rules: [
+      {
+        // AppKit / WalletConnect ship ESM; allow extension-less package subpaths.
+        test: /\.m?js$/u,
+        resolve: {
+          fullySpecified: false,
+        },
+      },
+    ],
   },
   devtool: 'eval-source-map',
   mode: 'development',
@@ -44,7 +58,7 @@ module.exports = {
   plugins: [
     new ProvidePlugin({
       Buffer: ['buffer', 'Buffer'],
-      process: ['process/browser'],
+      process: ['process/browser.js'],
     }),
     new CleanWebpackPlugin({ cleanStaleWebpackAssets: false }),
 

@@ -255,16 +255,36 @@ let isSdkConnected = false;
 const isMetaMaskInstalled = () =>
   globalContext.provider && globalContext.provider.isMetaMask;
 
-walletConnectBtn.onclick = () => {
-  walletConnect.open();
-  walletConnect.subscribeProvider(() => {
-    handleWalletConnect(
-      'wallet-connect',
-      walletConnectBtn,
-      isWalletConnectConnected,
-    );
-  });
+walletConnectBtn.onclick = async () => {
+  if (!walletConnect) {
+    console.error('AppKit is not initialized');
+    return;
+  }
+
+  if (isWalletConnectConnected) {
+    await handleWalletConnect('wallet-connect', walletConnectBtn, true);
+    return;
+  }
+
+  await walletConnect.open();
 };
+
+if (walletConnect) {
+  let appKitAccountSync = Promise.resolve();
+  walletConnect.subscribeAccount((account) => {
+    appKitAccountSync = appKitAccountSync
+      .then(async () => {
+        if (account.isConnected && !isWalletConnectConnected) {
+          await handleWalletConnect('wallet-connect', walletConnectBtn, false);
+        } else if (!account.isConnected && isWalletConnectConnected) {
+          await handleWalletConnect('wallet-connect', walletConnectBtn, true);
+        }
+      })
+      .catch((err) => {
+        console.error('Error syncing AppKit account state', err);
+      });
+  });
+}
 
 sdkConnectBtn.onclick = async () => {
   await handleSdkConnect('sdk-connect', sdkConnectBtn, isSdkConnected);
@@ -461,9 +481,13 @@ function handleNewNetwork(networkId) {
 
 const getNetworkAndChainId = async () => {
   try {
-    const chainId = await globalContext.provider.request({
+    let chainId = await globalContext.provider.request({
       method: 'eth_chainId',
     });
+    if (typeof chainId === 'number') {
+      // Workaround for a bug in @walletconnect/universal-provider@2.10.2
+      chainId = `0x${chainId.toString(16)}`;
+    }
     handleNewChain(chainId);
 
     const networkId = await globalContext.provider.request({
