@@ -4,7 +4,10 @@ import {
   SEPOLIA_NETWORK_ID_HEX,
   BASE_NETWORK_ID,
   BASE_NETWORK_ID_HEX,
+  ETHERLINK_NETWORK_ID,
+  ETHERLINK_NETWORK_ID_HEX,
 } from './sample-networks';
+import { ETHERLINK_GAS_LIMIT, MIN_GAS_LIMIT } from './shared/constants';
 
 export const getPermissionsDisplayString = (permissionsArray) => {
   if (permissionsArray.length === 0) {
@@ -29,3 +32,9 @@ export const isSepoliaNetworkId = (networkId) => {
 export const isBaseNetworkId = (networkId) => {
   return networkId === BASE_NETWORK_ID || networkId === BASE_NETWORK_ID_HEX;
 };
+
+export const getMinGasLimit = (networkId) =>
+  String(networkId) === ETHERLINK_NETWORK_ID ||
+  networkId === ETHERLINK_NETWORK_ID_HEX
+    ? ETHERLINK_GAS_LIMIT
+    : MIN_GAS_LIMIT;

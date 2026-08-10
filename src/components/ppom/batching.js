@@ -1,6 +1,6 @@
 import globalContext from '../..';
 import { maliciousAddress } from '../../sample-addresses';
-import { MIN_GAS_LIMIT } from '../../shared/constants';
+import { getMinGasLimit } from '../../utils';
 
 export function ppomMaliciousBatchingAndQueueing(parentContainer) {
   parentContainer.insertAdjacentHTML(
@@ -136,7 +136,7 @@ export function ppomMaliciousBatchingAndQueueing(parentContainer) {
               from: globalContext.accounts[0],
               to: `${maliciousAddress}`,
               value: '0x0',
-              gasLimit: MIN_GAS_LIMIT,
+              gasLimit: getMinGasLimit(globalContext.chainIdInt),
               maxFeePerGas: '0x2540be400',
               maxPriorityFeePerGas: '0x3b9aca00',
             },
@@ -161,7 +161,7 @@ export function ppomMaliciousBatchingAndQueueing(parentContainer) {
               from: globalContext.accounts[0],
               to: maliciousAddress,
               value: '0x0',
-              gasLimit: MIN_GAS_LIMIT,
+              gasLimit: getMinGasLimit(globalContext.chainIdInt),
               maxFeePerGas: '0x2540be400',
               maxPriorityFeePerGas: '0x3b9aca00',
             },

@@ -2,7 +2,7 @@ import { utils } from 'ethers';
 
 import globalContext from '../..';
 import Constants from '../../constants.json';
-import { MIN_GAS_LIMIT } from '../../shared/constants';
+import { getMinGasLimit } from '../../utils';
 import { specifyGasParametersInputId } from './global-settings';
 
 const { heavyCallData } = Constants;
@@ -255,7 +255,9 @@ export function sendComponent(parentContainer) {
           from: globalContext.accounts[0],
           to: '0x0c54FcCd2e384b4BB6f2E405Bf5Cbc15a017AaFb',
           value: utils.parseEther(ethAmountInput.value || '0').toHexString(),
-          gasLimit: specifyGasParameters ? MIN_GAS_LIMIT : undefined,
+          gasLimit: specifyGasParameters
+            ? getMinGasLimit(globalContext.chainIdInt)
+            : undefined,
           maxFeePerGas: specifyGasParameters ? '0x2540be400' : undefined,
           maxPriorityFeePerGas: specifyGasParameters ? '0x3b9aca00' : undefined,
         },
@@ -376,7 +378,9 @@ export function sendComponent(parentContainer) {
             from: globalContext.accounts[0],
             to: contract.address,
             value: '0x0',
-            gasLimit: specifyGasParameters ? MIN_GAS_LIMIT : undefined,
+            gasLimit: specifyGasParameters
+              ? getMinGasLimit(globalContext.chainIdInt)
+              : undefined,
             maxFeePerGas: specifyGasParameters ? '0x2540be400' : undefined,
             maxPriorityFeePerGas: specifyGasParameters
               ? '0x3b9aca00'
@@ -430,7 +434,9 @@ export function sendComponent(parentContainer) {
             from: globalContext.accounts[0],
             to: contract.address,
             value: '0x16345785D8A0', // 24414062500000
-            gasLimit: specifyGasParameters ? MIN_GAS_LIMIT : undefined,
+            gasLimit: specifyGasParameters
+              ? getMinGasLimit(globalContext.chainIdInt)
+              : undefined,
             maxFeePerGas: specifyGasParameters ? '0x2540be400' : undefined,
             maxPriorityFeePerGas: specifyGasParameters
               ? '0x3b9aca00'
