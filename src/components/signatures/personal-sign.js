@@ -92,6 +92,8 @@ export function personalSignComponent(parentContainer) {
    */
   personalSignVerify.onclick = async () => {
     const exampleMessage = 'Example `personal_sign` message';
+    let sigUtilSuccess = false;
+    let ecRecoverSuccess = false;
     try {
       const from = globalContext.accounts[0];
       const msg = `0x${Buffer.from(exampleMessage, 'utf8').toString('hex')}`;
@@ -103,6 +105,7 @@ export function personalSignComponent(parentContainer) {
       if (recoveredAddr === from) {
         console.log(`SigUtil Successfully verified signer as ${recoveredAddr}`);
         personalSignVerifySigUtilResult.innerHTML = recoveredAddr;
+        sigUtilSuccess = true;
       } else {
         console.log(
           `SigUtil Failed to verify signer when comparing ${recoveredAddr} to ${from}`,
@@ -116,6 +119,7 @@ export function personalSignComponent(parentContainer) {
       if (ecRecoverAddr === from) {
         console.log(`Successfully ecRecovered signer as ${ecRecoverAddr}`);
         personalSignVerifyECRecoverResult.innerHTML = ecRecoverAddr;
+        ecRecoverSuccess = true;
       } else {
         console.log(
           `Failed to verify signer when comparing ${ecRecoverAddr} to ${from}`,
@@ -123,8 +127,12 @@ export function personalSignComponent(parentContainer) {
       }
     } catch (err) {
       console.error(err);
-      personalSignVerifySigUtilResult.innerHTML = `Error: ${err.message}`;
-      personalSignVerifyECRecoverResult.innerHTML = `Error: ${err.message}`;
+      if (!sigUtilSuccess) {
+        personalSignVerifySigUtilResult.innerHTML = `Error: ${err.message}`;
+      }
+      if (!ecRecoverSuccess) {
+        personalSignVerifyECRecoverResult.innerHTML = `Error: ${err.message}`;
+      }
     }
   };
 }
