@@ -1,4 +1,8 @@
 import { MetaMaskSDK } from '@metamask/sdk';
+/* eslint-disable import/namespace,import/named */
+import { createAppKit } from '@reown/appkit';
+import { Ethers5Adapter } from '@reown/appkit-adapter-ethers5';
+/* eslint-enable import/namespace,import/named */
 import { reownNetworks } from './components/connections/networks-helpers';
 import globalContext, {
   handleNewAccounts,
@@ -25,11 +29,6 @@ const sdk = new MetaMaskSDK({ dappMetadata });
 export const initializeWeb3Modal = () => {
   if (!isAndroid) {
     try {
-      // eslint-disable-next-line node/global-require
-      const { createAppKit } = require('@reown/appkit');
-      // eslint-disable-next-line node/global-require
-      const { Ethers5Adapter } = require('@reown/appkit-adapter-ethers5');
-
       const appKit = createAppKit({
         adapters: [new Ethers5Adapter()],
         networks: reownNetworks,
