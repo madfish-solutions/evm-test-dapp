@@ -39,7 +39,11 @@ module.exports = {
   },
   output: {
     path: DIST,
-    publicPath: DIST,
+    // Must be a URL path, not a filesystem path. Absolute paths like
+    // `/opt/build/repo/dist` break async chunk loading on Netlify/CDN.
+    // `auto` resolves from the script that loaded the bundle (works for
+    // site root and subdirectory deploys like GitHub Pages).
+    publicPath: 'auto',
   },
   devServer: {
     client: {
