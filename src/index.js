@@ -683,11 +683,10 @@ const initializeContracts = () => {
 // Must be called after the provider or connect acccounts change
 // Updates form elements content and disabled status
 export const updateFormElements = () => {
-  if (!isMetaMaskInstalled() || !isMetaMaskConnected()) {
-    /* MetaMask is not installed or not connected */
-    document.dispatchEvent(new Event('disableAndClear'));
-  } else if (isMetaMaskConnected()) {
+  if (isMetaMaskConnected()) {
     globalContext.connected = true;
+  } else {
+    document.dispatchEvent(new Event('disableAndClear'));
   }
 
   updateOnboardElements();

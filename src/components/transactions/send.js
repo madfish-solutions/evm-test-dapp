@@ -237,7 +237,9 @@ export function sendComponent(parentContainer) {
           from: globalContext.accounts[0],
           to: '0x0c54FcCd2e384b4BB6f2E405Bf5Cbc15a017AaFb',
           value: utils.parseEther(ethAmountInput.value || '0').toHexString(),
-          gasLimit: specifyGasParameters ? '0x5208' : undefined,
+          gasLimit: specifyGasParameters
+            ? getMinGasLimit(globalContext.chainIdInt)
+            : undefined,
           gasPrice: specifyGasParameters ? '0x2540be400' : undefined,
           type: '0x0',
         },
